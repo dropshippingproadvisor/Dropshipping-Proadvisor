@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesafola Samuel — Shopify Developer & E-commerce Growth Consultant</title>
+<meta name="description" content="Mesafola Samuel is a Shopify Developer, Shopify SEO Specialist, Email Marketing Expert, and E-commerce Consultant helping brands build, rank, and sell more online.">
+
+<!-- Fonts: Space Grotesk for display headings, Inter for body copy, JetBrains Mono for data/stats -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ============================================================
+     DESIGN TOKENS
+     Palette: white canvas + deep/electric blue, built around a
+     "storefront dashboard" motif — fitting for a Shopify expert.
+     ============================================================ */
+  :root{
+    --ink:            #0B1220;   /* primary text */
+    --ink-soft:       #4A5568;   /* secondary text */
+    --white:          #FFFFFF;
+    --paper:          #F7F9FC;   /* section background */
+    --blue-deep:      #0F3E8C;   /* primary brand blue */
+    --blue-electric:  #2F6FED;   /* accent / interactive blue */
+    --blue-bright:    #4C8DFF;   /* hover / highlight */
+    --blue-pale:      #EEF3FC;   /* card fill */
+    --blue-mist:      #DCE7F9;   /* borders / dividers */
+    --success:        #1B9C6E;   /* small positive-metric accent, used sparingly */
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    --shadow-sm: 0 1px 2px rgba(15,62,140,0.06), 0 1px 1px rgba(15,62,140,0.04);
+    --shadow-md: 0 8px 24px rgba(15,62,140,0.10);
+    --shadow-lg: 0 24px 60px rgba(15,62,140,0.16);
+
+    --ease: cubic-bezier(.22,.9,.32,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    color:var(--ink);
+    margin:0;
+    line-height:1.15;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+
+  .container{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  section{ position:relative; }
+
+  .section-pad{ padding:120px 0; }
+  @media (max-width:768px){ .section-pad{ padding:80px 0; } }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blue-electric);
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--blue-electric);
+  }
+
+  .section-head{
+    max-width:640px;
+    margin:0 0 56px;
+  }
+  .section-head h2{ font-size:clamp(28px,4vw,40px); }
+  .section-head p{ color:var(--ink-soft); margin-top:14px; font-size:16.5px; }
+
+  /* ------------------------------------------------------------
+     Reveal-on-scroll utility
+     ------------------------------------------------------------ */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .7s var(--ease), transform .7s var(--ease);
+  }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* ============================================================
+     NAVIGATION
+     ============================================================ */
+  header{
+    position:fixed; top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(255,255,255,0.82);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  header.scrolled{
+    border-bottom-color:var(--blue-mist);
+    box-shadow:var(--shadow-sm);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:19px;
+  }
+  .logo .mark{
+    width:36px; height:36px; border-radius:10px;
+    background:linear-gradient(150deg, var(--blue-deep), var(--blue-electric));
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:700; letter-spacing:-0.02em;
+    box-shadow:var(--shadow-sm);
+  }
+  .nav-links{
+    display:flex; align-items:center; gap:36px;
+  }
+  .nav-links a{
+    font-size:14.5px; font-weight:500; color:var(--ink-soft);
+    position:relative;
+    transition:color .25s var(--ease);
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; right:0; bottom:-6px; height:2px;
+    background:var(--blue-electric);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform .3s var(--ease);
+  }
+  .nav-links a:hover{ color:var(--ink); }
+  .nav-links a:hover::after{ transform:scaleX(1); }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 26px;
+    border-radius:100px;
+    font-size:14.5px; font-weight:600;
+    border:1px solid transparent;
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--blue-deep);
+    color:#fff;
+    box-shadow:var(--shadow-sm);
+  }
+  .btn-primary:hover{
+    background:var(--blue-electric);
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-md);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border-color:var(--blue-mist);
+  }
+  .btn-ghost:hover{
+    border-color:var(--blue-electric);
+    color:var(--blue-electric);
+    transform:translateY(-2px);
+  }
+  .btn:focus-visible{ outline:2px solid var(--blue-electric); outline-offset:3px; }
+
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+
+  .menu-toggle{
+    display:none;
+    width:40px; height:40px;
+    align-items:center; justify-content:center;
+    background:none; border:1px solid var(--blue-mist); border-radius:8px;
+  }
+  .menu-toggle span{
+    display:block; width:18px; height:2px; background:var(--ink); position:relative;
+    transition:background .2s;
+  }
+  .menu-toggle span::before,.menu-toggle span::after{
+    content:""; position:absolute; left:0; width:18px; height:2px; background:var(--ink);
+    transition:transform .25s var(--ease), top .25s var(--ease);
+  }
+  .menu-toggle span::before{ top:-6px; }
+  .menu-toggle span::after{ top:6px; }
+  .menu-toggle.open span{ background:transparent; }
+  .menu-toggle.open span::before{ top:0; transform:rotate(45deg); }
+  .menu-toggle.open span::after{ top:0; transform:rotate(-45deg); }
+
+  @media (max-width: 900px){
+    .nav-links{
+      position:fixed; top:76px; left:0; right:0;
+      flex-direction:column; align-items:flex-start; gap:0;
+      background:#fff;
+      border-bottom:1px solid var(--blue-mist);
+      padding:8px 28px 20px;
+      transform:translateY(-8px);
+      opacity:0; visibility:hidden;
+      transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
+    }
+    .nav-links.open{ opacity:1; visibility:visible; transform:translateY(0); }
+    .nav-links a{ padding:14px 0; width:100%; border-bottom:1px solid var(--blue-mist); }
+    .nav-links a::after{ display:none; }
+    .nav-cta .btn-ghost{ display:none; }
+    .menu-toggle{ display:flex; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    padding:168px 0 100px;
+    background:
+      radial-gradient(1100px 480px at 82% -10%, rgba(47,111,237,0.10), transparent 60%),
+      radial-gradient(700px 400px at -5% 10%, rgba(15,62,140,0.06), transparent 60%),
+      var(--white);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:980px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .hero{ padding-top:140px; }
+  }
+
+  .hero h1{
+    font-size:clamp(34px, 5.2vw, 58px);
+    font-weight:700;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(90deg, var(--blue-deep), var(--blue-electric));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .hero-ctas{
+    margin-top:36px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+
+  /* Signature element: live "storefront analytics" ticker strip */
+  .ticker{
+    margin-top:56px;
+    display:flex;
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-md);
+    background:var(--white);
+    box-shadow:var(--shadow-md);
+    overflow:hidden;
+  }
+  .ticker-item{
+    flex:1;
+    padding:20px 22px;
+    border-right:1px solid var(--blue-mist);
+  }
+  .ticker-item:last-child{ border-right:none; }
+  .ticker-num{
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600;
+    font-size:24px;
+    color:var(--blue-deep);
+    display:flex; align-items:baseline; gap:2px;
+  }
+  .ticker-label{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    letter-spacing:0.02em;
+  }
+  @media (max-width:640px){
+    .ticker{ flex-wrap:wrap; }
+    .ticker-item{ flex:1 1 50%; border-right:1px solid var(--blue-mist); }
+    .ticker-item:nth-child(2){ border-right:none; }
+    .ticker-item:nth-child(1),.ticker-item:nth-child(2){ border-bottom:1px solid var(--blue-mist); }
+  }
+
+  /* Hero visual: abstract "browser window" preview card */
+  .hero-visual{
+    position:relative;
+  }
+  .browser-card{
+    background:var(--white);
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg);
+    overflow:hidden;
+    transform:rotate(1.4deg);
+    transition:transform .5s var(--ease);
+  }
+  .browser-card:hover{ transform:rotate(0deg) translateY(-4px); }
+  .browser-bar{
+    display:flex; align-items:center; gap:6px;
+    padding:12px 16px;
+    background:var(--paper);
+    border-bottom:1px solid var(--blue-mist);
+  }
+  .browser-dot{ width:9px; height:9px; border-radius:50%; background:var(--blue-mist); }
+  .browser-url{
+    margin-left:10px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    background:#fff;
+    border:1px solid var(--blue-mist);
+    border-radius:6px;
+    padding:4px 10px;
+    flex:1;
+  }
+  .browser-body{ padding:26px; }
+  .fake-hero-bar{
+    height:14px; width:60%; background:var(--blue-pale); border-radius:5px; margin-bottom:10px;
+  }
+  .fake-line{ height:8px; background:var(--paper); border:1px solid var(--blue-mist); border-radius:4px; margin-bottom:10px; }
+  .chart-row{ display:flex; align-items:flex-end; gap:8px; height:110px; margin-top:22px; }
+  .chart-bar{
+    flex:1;
+    background:linear-gradient(180deg, var(--blue-bright), var(--blue-deep));
+    border-radius:5px 5px 2px 2px;
+    animation:growBar 1.4s var(--ease) both;
+  }
+  @keyframes growBar{ from{ transform:scaleY(0); transform-origin:bottom; } to{ transform:scaleY(1); transform-origin:bottom; } }
+
+  .float-badge{
+    position:absolute;
+    background:#fff;
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-md);
+    padding:12px 16px;
+    display:flex; align-items:center; gap:10px;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .float-badge svg{ flex-shrink:0; }
+  .float-badge.b1{ top:-18px; left:-24px; animation-delay:0s; }
+  .float-badge.b2{ bottom:-20px; right:-18px; animation-delay:1.2s; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-9px);} }
+  @media (max-width:560px){ .float-badge{ display:none; } }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about{ background:var(--paper); }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:64px;
+    align-items:center;
+  }
+  @media (max-width:900px){ .about-grid{ grid-template-columns:1fr; gap:40px; } }
+
+  .avatar-block{ position:relative; }
+  .avatar-square{
+    aspect-ratio:1/1.05;
+    border-radius:var(--radius-lg);
+    background:linear-gradient(150deg, var(--blue-deep), var(--blue-electric) 70%);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-lg);
+    position:relative;
+    overflow:hidden;
+  }
+  .avatar-square::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,0.06) 0 2px, transparent 2px 26px);
+  }
+  .avatar-illustration{
+    position:absolute; inset:0;
+    z-index:1;
+  }
+  .avatar-tag{
+    position:absolute; bottom:20px; left:20px; right:20px;
+    background:rgba(11,18,32,0.35);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(255,255,255,0.25);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    color:#fff;
+    font-size:13px;
+    z-index:1;
+  }
+
+  .about-copy h2{ font-size:clamp(28px,4vw,38px); margin-bottom:20px; }
+  .about-copy p{ color:var(--ink-soft); font-size:16px; margin-bottom:16px; }
+  .about-facts{
+    margin-top:28px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+  }
+  @media (max-width:520px){ .about-facts{ grid-template-columns:1fr; } }
+  .fact{
+    background:#fff;
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    font-size:14px;
+  }
+  .fact strong{ display:block; color:var(--blue-deep); font-family:'Space Grotesk',sans-serif; font-size:15px; margin-bottom:2px; }
+
+  /* ============================================================
+     SERVICES
+     ============================================================ */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){ .services-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:600px){ .services-grid{ grid-template-columns:1fr; } }
+
+  .service-card{
+    background:var(--white);
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-lg);
+    padding:32px 28px;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-lg);
+    border-color:transparent;
+  }
+  .service-icon{
+    width:52px; height:52px;
+    border-radius:14px;
+    background:var(--blue-pale);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:22px;
+    color:var(--blue-deep);
+    transition:background .3s var(--ease), color .3s var(--ease);
+  }
+  .service-card:hover .service-icon{ background:var(--blue-deep); color:#fff; }
+  .service-card h3{ font-size:19px; margin-bottom:10px; }
+  .service-card p{ color:var(--ink-soft); font-size:14.5px; }
+  .service-card.wide{ grid-column:span 1; }
+
+  /* ============================================================
+     SKILLS
+     ============================================================ */
+  .skills{ background:var(--paper); }
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:44px 56px;
+  }
+  @media (max-width:760px){ .skills-grid{ grid-template-columns:1fr; } }
+
+  .skill-row{ margin-bottom:26px; }
+  .skill-row:last-child{ margin-bottom:0; }
+  .skill-top{
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:9px;
+  }
+  .skill-name{ font-weight:600; font-size:15px; }
+  .skill-pct{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--blue-electric); }
+  .skill-track{
+    height:8px;
+    background:var(--blue-mist);
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .skill-fill{
+    height:100%;
+    border-radius:100px;
+    background:linear-gradient(90deg, var(--blue-deep), var(--blue-electric));
+    width:0%;
+    transition:width 1.2s var(--ease);
+  }
+
+  /* ============================================================
+     PORTFOLIO
+     ============================================================ */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:28px;
+  }
+  @media (max-width:760px){ .work-grid{ grid-template-columns:1fr; } }
+
+  .work-card{
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-lg);
+    overflow:hidden;
+    background:#fff;
+    display:block;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  .work-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+  .work-metric.visit-link{
+    color:var(--blue-electric);
+    transition:gap .25s var(--ease);
+  }
+  .work-card:hover .visit-link{ gap:9px; }
+
+  .work-preview{
+    background:var(--paper);
+    border-bottom:1px solid var(--blue-mist);
+  }
+  .work-preview .browser-bar{ background:#fff; }
+  .work-preview .browser-body{ padding:20px; }
+  .swatch-row{ display:flex; gap:8px; margin-top:14px; }
+  .swatch{ width:34px; height:34px; border-radius:8px; }
+
+  .work-body{ padding:24px 26px; }
+  .work-tags{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; letter-spacing:0.03em;
+    color:var(--blue-deep);
+    background:var(--blue-pale);
+    padding:4px 10px;
+    border-radius:100px;
+  }
+  .work-body h3{ font-size:19px; margin-bottom:8px; }
+  .work-body p{ color:var(--ink-soft); font-size:14.5px; margin-bottom:14px; }
+  .work-metric{
+    display:flex; align-items:center; gap:6px;
+    font-size:13.5px; font-weight:600; color:var(--success);
+  }
+
+  /* ============================================================
+     TESTIMONIALS
+     ============================================================ */
+  .testimonials{ background:var(--paper); }
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+  }
+  @media (max-width:900px){ .testi-grid{ grid-template-columns:1fr; } }
+
+  .testi-card{
+    background:#fff;
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-lg);
+    padding:30px 26px;
+    display:flex; flex-direction:column;
+    transition:transform .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .testi-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+  .testi-quote{ color:var(--ink); font-size:15px; margin-bottom:22px; flex:1; }
+  .testi-quote::before{ content:"\201C"; color:var(--blue-electric); font-family:'Space Grotesk',sans-serif; font-size:32px; line-height:0; display:block; margin-bottom:10px; }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width:42px; height:42px; border-radius:50%;
+    background:linear-gradient(150deg, var(--blue-deep), var(--blue-electric));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
+  }
+  .testi-name{ font-weight:600; font-size:14.5px; }
+  .testi-role{ font-size:12.5px; color:var(--ink-soft); }
+
+  /* ============================================================
+     CONTACT
+     ============================================================ */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+  }
+  @media (max-width:900px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  .contact-info h2{ font-size:clamp(28px,4vw,38px); margin-bottom:16px; }
+  .contact-info p{ color:var(--ink-soft); font-size:16px; margin-bottom:30px; max-width:420px; }
+
+  .contact-line{
+    display:flex; align-items:center; gap:12px;
+    padding:14px 0;
+    border-top:1px solid var(--blue-mist);
+    font-size:14.5px;
+  }
+  .contact-line:last-of-type{ border-bottom:1px solid var(--blue-mist); }
+  .contact-line svg{ color:var(--blue-electric); flex-shrink:0; }
+
+  .social-row{ display:flex; gap:12px; margin-top:28px; }
+  .social-btn{
+    width:44px; height:44px;
+    border-radius:12px;
+    border:1px solid var(--blue-mist);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--ink);
+    transition:all .25s var(--ease);
+  }
+  .social-btn:hover{
+    background:var(--blue-deep);
+    border-color:var(--blue-deep);
+    color:#fff;
+    transform:translateY(-3px);
+  }
+
+  .contact-form{
+    background:var(--paper);
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-lg);
+    padding:34px;
+  }
+  .form-row{ margin-bottom:20px; }
+  .form-row label{
+    display:block;
+    font-size:13px; font-weight:600;
+    margin-bottom:8px;
+    color:var(--ink);
+  }
+  .form-row input, .form-row textarea{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid var(--blue-mist);
+    border-radius:var(--radius-sm);
+    background:#fff;
+    font-family:'Inter', sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+    transition:border-color .25s var(--ease), box-shadow .25s var(--ease);
+  }
+  .form-row textarea{ resize:vertical; min-height:120px; }
+  .form-row input:focus, .form-row textarea:focus{
+    outline:none;
+    border-color:var(--blue-electric);
+    box-shadow:0 0 0 4px rgba(47,111,237,0.12);
+  }
+  .form-note{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:10px;
+  }
+  .form-success{
+    display:none;
+    align-items:center; gap:10px;
+    background:#EAF7F1;
+    border:1px solid rgba(27,156,110,0.3);
+    color:var(--success);
+    padding:12px 14px;
+    border-radius:var(--radius-sm);
+    font-size:13.5px; font-weight:600;
+    margin-top:16px;
+  }
+  .form-success.show{ display:flex; }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer{
+    background:var(--ink);
+    color:rgba(255,255,255,0.7);
+    padding:44px 0;
+  }
+  .footer-row{
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:16px;
+    font-size:13.5px;
+  }
+  .footer-row .logo{ color:#fff; }
+  .footer-row .logo .mark{ box-shadow:none; }
+  .footer-links{ display:flex; gap:22px; }
+  .footer-links a{ color:rgba(255,255,255,0.65); transition:color .2s; font-size:13.5px; }
+  .footer-links a:hover{ color:#fff; }
+
+  /* Back to top */
+  .to-top{
+    position:fixed; right:24px; bottom:24px;
+    width:44px; height:44px;
+    border-radius:50%;
+    background:var(--blue-deep);
+    color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-md);
+    opacity:0; pointer-events:none;
+    transform:translateY(10px);
+    transition:all .3s var(--ease);
+    z-index:90;
+    border:none;
+  }
+  .to-top.show{ opacity:1; pointer-events:auto; transform:translateY(0); }
+  .to-top:hover{ background:var(--blue-electric); transform:translateY(-3px); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header id="site-header">
+  <div class="container nav">
+    <a href="#top" class="logo">
+      <span class="mark">MS</span>
+      Mesafola Samuel
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Work</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow reveal">Shopify Developer · E-commerce Consultant</div>
+      <h1 class="reveal">I build Shopify stores that <em>convert</em> — and marketing that keeps them growing.</h1>
+      <p class="lead reveal">
+        I'm Mesafola Samuel. I design and develop high-performing Shopify stores, and pair every build
+        with the SEO, email marketing, and conversion strategy needed to turn traffic into revenue.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="#work" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+      </div>
+
+      <!-- Signature element: storefront analytics ticker -->
+      <div class="ticker reveal">
+        <div class="ticker-item">
+          <div class="ticker-num"><span class="counter" data-target="50" data-suffix="+">0</span></div>
+          <div class="ticker-label">Stores launched</div>
+        </div>
+        <div class="ticker-item">
+          <div class="ticker-num"><span class="counter" data-target="3.4" data-decimal="1" data-suffix="x">0</span></div>
+          <div class="ticker-label">Avg. conversion lift</div>
+        </div>
+        <div class="ticker-item">
+          <div class="ticker-num"><span class="counter" data-target="97">0</span></div>
+          <div class="ticker-label">Avg. PageSpeed score</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="browser-card">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url">yourstore.myshopify.com</span>
+        </div>
+        <div class="browser-body">
+          <div class="fake-hero-bar"></div>
+          <div class="fake-line" style="width:90%"></div>
+          <div class="fake-line" style="width:75%"></div>
+          <div class="chart-row">
+            <div class="chart-bar" style="height:38%; animation-delay:.1s;"></div>
+            <div class="chart-bar" style="height:55%; animation-delay:.2s;"></div>
+            <div class="chart-bar" style="height:44%; animation-delay:.3s;"></div>
+            <div class="chart-bar" style="height:72%; animation-delay:.4s;"></div>
+            <div class="chart-bar" style="height:60%; animation-delay:.5s;"></div>
+            <div class="chart-bar" style="height:88%; animation-delay:.6s;"></div>
+            <div class="chart-bar" style="height:100%; animation-delay:.7s;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-badge b1">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B9C6E" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>
+        <span class="mono" style="font-size:12.5px; font-weight:600;">SEO score: 96</span>
+      </div>
+      <div class="float-badge b2">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2F6FED" stroke-width="2.2"><path d="M3 8l9 6 9-6M4 6h16v12H4z"/></svg>
+        <span class="mono" style="font-size:12.5px; font-weight:600;">Open rate: 47%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="about section-pad" id="about">
+  <div class="container about-grid">
+    <div class="avatar-block reveal">
+      <div class="avatar-square">
+        <!-- Custom illustration: developer at a laptop, in the site's blue palette -->
+        <svg class="avatar-illustration" width="100%" height="100%" viewBox="0 0 340 360" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <!-- soft backdrop shapes -->
+          <circle cx="255" cy="80" r="70" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="55" cy="300" r="90" fill="rgba(255,255,255,0.06)"/>
+
+          <!-- desk -->
+          <rect x="40" y="255" width="260" height="14" rx="4" fill="rgba(255,255,255,0.16)"/>
+          <rect x="55" y="269" width="10" height="46" fill="rgba(255,255,255,0.14)"/>
+          <rect x="275" y="269" width="10" height="46" fill="rgba(255,255,255,0.14)"/>
+
+          <!-- chair -->
+          <path d="M120 230 q0 -34 34 -34 h32 q34 0 34 34 v18 h-100 z" fill="rgba(255,255,255,0.14)"/>
+
+          <!-- body / hoodie -->
+          <path d="M112 246 q0 -46 58 -46 q58 0 58 46 v14 h-116 z" fill="#F4F8FF"/>
+          <path d="M112 246 q0 -46 58 -46 q58 0 58 46" fill="none" stroke="rgba(11,18,32,0.08)" stroke-width="2"/>
+
+          <!-- neck -->
+          <rect x="156" y="150" width="28" height="22" rx="8" fill="#E7CBAE"/>
+
+          <!-- head -->
+          <circle cx="170" cy="132" r="30" fill="#F1D5B4"/>
+          <!-- hair -->
+          <path d="M140 126 q-2 -34 30 -34 q34 0 32 30 q-6 -12 -20 -12 q-4 8 -14 8 q-14 0 -20 6 q-4 4 -8 2 z" fill="#2B2118"/>
+          <!-- simple face -->
+          <circle cx="160" cy="134" r="2.6" fill="#0B1220"/>
+          <circle cx="180" cy="134" r="2.6" fill="#0B1220"/>
+          <path d="M160 146 q10 8 20 0" stroke="#0B1220" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+
+          <!-- laptop base -->
+          <path d="M96 252 h148 l10 22 h-168 z" fill="#DCE7F9"/>
+          <rect x="96" y="248" width="148" height="6" rx="2" fill="#C7D9F5"/>
+          <!-- laptop screen -->
+          <path d="M118 190 h104 v58 h-104 z" fill="#0F3E8C"/>
+          <rect x="118" y="190" width="104" height="58" rx="2" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <!-- screen content: little code / chart lines -->
+          <rect x="128" y="200" width="46" height="5" rx="2" fill="#4C8DFF"/>
+          <rect x="128" y="211" width="66" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+          <rect x="128" y="220" width="54" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+          <rect x="128" y="230" width="70" height="4" rx="2" fill="rgba(255,255,255,0.35)"/>
+          <path d="M128 244 l10 -8 8 6 12 -12 16 10" stroke="#4C8DFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- arms typing -->
+          <path d="M128 224 q-14 10 -10 26" stroke="#F4F8FF" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M212 224 q14 10 10 26" stroke="#F4F8FF" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <circle cx="118" cy="252" r="8" fill="#F1D5B4"/>
+          <circle cx="222" cy="252" r="8" fill="#F1D5B4"/>
+        </svg>
+        <div class="avatar-tag">Based remotely · Working with brands worldwide</div>
+      </div>
+    </div>
+
+    <div class="about-copy reveal">
+      <div class="eyebrow">About Me</div>
+      <h2>An e-commerce partner who thinks past launch day</h2>
+      <p>
+        I've spent my career at the intersection of Shopify development and growth marketing —
+        which means I don't just ship a store and walk away. Every project starts with the build,
+        but it's judged by what happens after: search rankings, email revenue, and conversion rate.
+      </p>
+      <p>
+        I work with founders and brands who want a store that looks premium, loads fast, ranks well,
+        and is backed by an email and CRO strategy built to compound. Whether you need a full custom
+        theme, an SEO overhaul, or a second opinion on your funnel, I bring both the code and the
+        commercial thinking to the table.
+      </p>
+      <div class="about-facts">
+        <div class="fact"><strong>Shopify Liquid</strong>Custom themes & apps</div>
+        <div class="fact"><strong>Technical SEO</strong>Audits & on-page fixes</div>
+        <div class="fact"><strong>Klaviyo & Flows</strong>Lifecycle email systems</div>
+        <div class="fact"><strong>CRO</strong>Funnel & UX optimization</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+     ============================================================ -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">What I Do</div>
+      <h2>Services built around store growth</h2>
+      <p>Five focused offerings that cover everything a Shopify store needs to launch, rank, and sell.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l1-5h16l1 5M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M4 9h16M9 13a3 3 0 006 0"/></svg>
+        </div>
+        <h3>Shopify Store Development</h3>
+        <p>Custom theme builds, section-based Liquid templates, and app integrations designed for speed and conversion.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </div>
+        <h3>Shopify SEO</h3>
+        <p>Technical audits, on-page optimization, and structured data fixes that move product and collection pages up the rankings.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </div>
+        <h3>Email Marketing</h3>
+        <p>Klaviyo flows and campaigns — welcome series, abandoned cart, and post-purchase — built to turn subscribers into repeat buyers.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        </div>
+        <h3>Store Optimization</h3>
+        <p>Conversion rate audits, page speed fixes, and checkout-flow improvements that turn more visitors into paying customers.</p>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3 6 6 1-4.5 4.4L18 20l-6-3-6 3 1.5-6.6L3 9l6-1z"/></svg>
+        </div>
+        <h3>E-commerce Consulting</h3>
+        <p>Strategic guidance on platform choice, growth roadmaps, and marketing stack decisions for brands scaling online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SKILLS
+     ============================================================ -->
+<section class="skills section-pad" id="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Skill Set</div>
+      <h2>Depth across the full store stack</h2>
+      <p>From Liquid templating to lifecycle email — the tools I use daily to ship and grow stores.</p>
+    </div>
+
+    <div class="skills-grid">
+      <div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">Shopify Liquid & Theme Development</span><span class="skill-pct mono">95%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+        </div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">Shopify SEO & Technical Audits</span><span class="skill-pct mono">92%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+        </div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">Email Marketing (Klaviyo)</span><span class="skill-pct mono">90%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">Conversion Rate Optimization</span><span class="skill-pct mono">88%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+        </div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">E-commerce Strategy & Consulting</span><span class="skill-pct mono">93%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="93"></div></div>
+        </div>
+        <div class="skill-row reveal">
+          <div class="skill-top"><span class="skill-name">HTML, CSS & JavaScript</span><span class="skill-pct mono">96%</span></div>
+          <div class="skill-track"><div class="skill-fill" data-width="96"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+     ============================================================ -->
+<section class="section-pad" id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Featured Projects</div>
+      <h2>Recent store builds & campaigns</h2>
+      <p>A selection of live Shopify stores I've built and grown. Click through to visit any of them.</p>
+    </div>
+
+    <div class="work-grid">
+      <a class="work-card reveal" href="http://pawsvita.store/" target="_blank" rel="noopener">
+        <div class="work-preview">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">pawsvita.store</span>
+          </div>
+          <div class="browser-body">
+            <div class="fake-hero-bar" style="width:55%"></div>
+            <div class="fake-line" style="width:80%"></div>
+            <div class="swatch-row">
+              <div class="swatch" style="background:var(--blue-deep)"></div>
+              <div class="swatch" style="background:var(--blue-electric)"></div>
+              <div class="swatch" style="background:var(--blue-mist)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="tag">SHOPIFY DEV</span><span class="tag">PET HEALTH</span></div>
+          <h3>Paws Vita</h3>
+          <p>Shopify store for a pet health and wellness brand, built for a clean shopping experience across supplements and care products.</p>
+          <div class="work-metric visit-link">
+            Visit pawsvita.store
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="work-card reveal" href="http://lumentail.store/" target="_blank" rel="noopener">
+        <div class="work-preview">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">lumentail.store</span>
+          </div>
+          <div class="browser-body">
+            <div class="fake-hero-bar" style="width:60%"></div>
+            <div class="fake-line" style="width:72%"></div>
+            <div class="swatch-row">
+              <div class="swatch" style="background:var(--blue-electric)"></div>
+              <div class="swatch" style="background:var(--blue-pale)"></div>
+              <div class="swatch" style="background:var(--blue-mist)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="tag">SHOPIFY DEV</span><span class="tag">PET PRODUCTS</span></div>
+          <h3>Lumen Tail</h3>
+          <p>Shopify storefront for a pet products brand, designed to make browsing and checkout simple across the product range.</p>
+          <div class="work-metric visit-link">
+            Visit lumentail.store
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="work-card reveal" href="https://thehypehouse-store.myshopify.com" target="_blank" rel="noopener">
+        <div class="work-preview">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">thehypehouse-store.myshopify.com</span>
+          </div>
+          <div class="browser-body">
+            <div class="fake-hero-bar" style="width:50%"></div>
+            <div class="fake-line" style="width:85%"></div>
+            <div class="swatch-row">
+              <div class="swatch" style="background:var(--blue-deep)"></div>
+              <div class="swatch" style="background:var(--ink)"></div>
+              <div class="swatch" style="background:var(--blue-electric)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="tag">SHOPIFY DEV</span><span class="tag">TRENDING GOODS</span></div>
+          <h3>The Hype House</h3>
+          <p>General storefront built around trending, viral products, with a fast-browsing layout suited to impulse shopping.</p>
+          <div class="work-metric visit-link">
+            Visit thehypehouse-store.myshopify.com
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <a class="work-card reveal" href="https://vj1fqi-0n.myshopify.com" target="_blank" rel="noopener">
+        <div class="work-preview">
+          <div class="browser-bar">
+            <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+            <span class="browser-url">vj1fqi-0n.myshopify.com</span>
+          </div>
+          <div class="browser-body">
+            <div class="fake-hero-bar" style="width:65%"></div>
+            <div class="fake-line" style="width:75%"></div>
+            <div class="swatch-row">
+              <div class="swatch" style="background:var(--blue-mist)"></div>
+              <div class="swatch" style="background:var(--blue-deep)"></div>
+              <div class="swatch" style="background:var(--ink)"></div>
+            </div>
+          </div>
+        </div>
+        <div class="work-body">
+          <div class="work-tags"><span class="tag">SHOPIFY DEV</span><span class="tag">FURNITURE</span></div>
+          <h3>Timeless Furniture Co.</h3>
+          <p>Storefront for a home furniture brand, styled around elegant, timeless living — built for easy collection browsing.</p>
+          <div class="work-metric visit-link">
+            Visit vj1fqi-0n.myshopify.com
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+<section class="testimonials section-pad" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Client Testimonials</div>
+      <h2>What clients say about working together</h2>
+      <p>Replace these with real quotes from your own clients once you have them on file.</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <p class="testi-quote">Samuel rebuilt our theme from scratch and our conversion rate jumped within the first month. He explains every technical decision in plain terms.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">AK</div>
+          <div>
+            <div class="testi-name">Amara Kalu</div>
+            <div class="testi-role">Founder, Aura Skincare</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">Our organic traffic had been flat for a year. After Samuel's SEO overhaul, we started ranking for terms we'd never touched before.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">DP</div>
+          <div>
+            <div class="testi-name">Daniel Preston</div>
+            <div class="testi-role">Marketing Lead, NorthGear</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <p class="testi-quote">The email flows Samuel built now account for a meaningful share of our monthly revenue, on autopilot. Best investment we made this year.</p>
+        <div class="testi-person">
+          <div class="testi-avatar">RT</div>
+          <div>
+            <div class="testi-name">Rina Tanaka</div>
+            <div class="testi-role">Co-founder, Brewfolk Coffee</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+     ============================================================ -->
+<section class="section-pad" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <div class="eyebrow">Get In Touch</div>
+      <h2>Let's grow your store together</h2>
+      <p>Have a project in mind, or just want a second opinion on your store? Send a message and I'll get back to you within a day or two.</p>
+
+      <div class="contact-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        dropshippingproadvisor@gmail.com
+      </div>
+      <div class="contact-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.4 2.1L8 9.9a16 16 0 006 6l1.5-1.2a2 2 0 012.1-.4c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z"/></svg>
+        Available for freelance & consulting
+      </div>
+
+      <div class="social-row">
+        <a href="https://linkedin.com/in/mesafolasamuel" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2 3.76-2 4.02 0 4.76 2.6 4.76 6V21h-4v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.8V21H9z"/></svg>
+        </a>
+        <a href="https://github.com/mesafolasamuel" class="social-btn" aria-label="GitHub" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 015 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+        </a>
+        <a href="mailto:dropshippingproadvisor@gmail.com" class="social-btn" aria-label="Email">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        </a>
+        <a href="https://twitter.com/mesafolasamuel" class="social-btn" aria-label="X / Twitter" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.3 2H21l-6.7 7.7L22.2 22h-6.8l-5.3-6.9L3.9 22H1.2l7.2-8.2L1 2h6.9l4.8 6.3L18.3 2zm-1.2 18h1.9L7 4H5l12.1 16z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contact-form">
+      <div class="form-row">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+      </div>
+      <div class="form-row">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="jane@company.com" required>
+      </div>
+      <div class="form-row">
+        <label for="message">Project details</label>
+        <textarea id="message" name="message" placeholder="Tell me a bit about your store and what you're looking to achieve..." required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+      <p class="form-note">This form is front-end only — connect it to Formspree, EmailJS, or a backend endpoint to receive messages.</p>
+      <div class="form-success" id="form-success">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12l5 5L20 6"/></svg>
+        Thanks — your message has been noted!
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="container footer-row">
+    <a href="#top" class="logo">
+      <span class="mark">MS</span>
+      Mesafola Samuel
+    </a>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span>&copy; <span id="year"></span> Mesafola Samuel. All rights reserved.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+  /* ============================================================
+     MOBILE NAV TOGGLE
+     ============================================================ */
+  const menuToggle = document.getElementById('menu-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+
+  // Close mobile menu after clicking a link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ============================================================
+     HEADER SHADOW ON SCROLL + BACK-TO-TOP VISIBILITY
+     ============================================================ */
+  const header = document.getElementById('site-header');
+  const toTopBtn = document.getElementById('to-top');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 20;
+    header.classList.toggle('scrolled', scrolled);
+    toTopBtn.classList.toggle('show', window.scrollY > 500);
+  }, { passive: true });
+
+  toTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ============================================================
+     SCROLL-REVEAL ANIMATIONS (IntersectionObserver)
+     Also triggers skill-bar fill + counter animation when
+     those specific sections enter view.
+     ============================================================ */
+  const revealEls = document.querySelectorAll('.reveal');
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const counters = document.querySelectorAll('.counter');
+
+  let skillsAnimated = false;
+  let countersAnimated = false;
+
+  function animateSkillBars(){
+    if (skillsAnimated) return;
+    skillsAnimated = true;
+    skillFills.forEach(fill => {
+      const target = fill.getAttribute('data-width');
+      requestAnimationFrame(() => { fill.style.width = target + '%'; });
+    });
+  }
+
+  function animateCounters(){
+    if (countersAnimated) return;
+    countersAnimated = true;
+    counters.forEach(counter => {
+      const target = parseFloat(counter.getAttribute('data-target'));
+      const decimals = parseInt(counter.getAttribute('data-decimal') || '0', 10);
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const duration = 1400;
+      const start = performance.now();
+
+      function tick(now){
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out-cubic
+        const value = target * eased;
+        counter.textContent = value.toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+
+        if (entry.target.id === 'skills') animateSkillBars();
+        if (entry.target.classList && entry.target.classList.contains('ticker')) animateCounters();
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  revealEls.forEach(el => observer.observe(el));
+  // Ensure section-level triggers fire even though .reveal is on children too
+  observer.observe(document.getElementById('skills'));
+
+  /* ============================================================
+     CONTACT FORM (front-end only demo handling)
+     ============================================================ */
+  const form = document.getElementById('contact-form');
+  const successMsg = document.getElementById('form-success');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Hook this up to Formspree / EmailJS / your backend of choice.
+    successMsg.classList.add('show');
+    form.reset();
+    setTimeout(() => successMsg.classList.remove('show'), 5000);
+  });
+
+  /* ============================================================
+     FOOTER YEAR
+     ============================================================ */
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
